@@ -272,6 +272,23 @@
   addEventListener('resize', stick);
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(stick); folders.forEach((f) => ro.observe(f)); }
 
+  /* Below the desktop width folders pin at different heights, so a covered folder's text can
+     show beside the tab of the one on top. Blank its body once the next folder has pinned. */
+  const hideCovered = () => {
+    if (!folders.length) return;
+    const stacked = !wide.matches && getComputedStyle(folders[0]).position === 'sticky';
+    let top = folders[0].parentElement.getBoundingClientRect().top;
+    const covered = folders.map((f, i) => {
+      top += f.offsetHeight;
+      const next = folders[i + 1];
+      return Boolean(stacked && next && top <= parseFloat(next.style.top));
+    });
+    folders.forEach((f, i) => f.classList.toggle('covered', covered[i]));
+  };
+  hideCovered();
+  addEventListener('scroll', hideCovered, { passive: true });
+  addEventListener('resize', hideCovered);
+
   /* Folder tabs: a stuck folder has no scroll position of its own, so work it out. */
   $$('.tab').forEach((tab) => tab.addEventListener('click', (e) => {
     const cab = $('#cabinet');

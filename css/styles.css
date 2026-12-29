@@ -166,6 +166,7 @@ h1{font-size:var(--t-display);line-height:1.06;text-transform:uppercase;white-sp
 .folder-body{min-height:calc(100svh - var(--bar) - var(--tab));display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px;align-content:center;align-items:center;padding:clamp(24px,4vh,48px) var(--m)}
 .folder.tone .folder-body{background:var(--tone-2)}
 .folder.paper .folder-body{background:var(--bone);color:var(--ground)}
+.folder.covered .folder-body{opacity:0}
 .folder-pic{grid-column:1/8}
 .folder-pic img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .folder-pic figcaption{margin-top:10px;font-size:var(--t-small)}
